@@ -1,98 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Projects | Barsam Hassanzadeh-Aski</title>
-    <meta name="description" content="Showcase of my projects in Electrical Engineering, Automation, and Machine Learning.">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="style1.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Projects | Barsam Hassanzadeh-Aski</title>
+<meta name="description" content="Projects in Electrical Engineering, Embedded Systems, Edge AI and Machine Learning.">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style1.css">
 </head>
 <body>
-    <!-- Background -->
-    <div class="background"></div>
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <a href="index.html" class="home-button">
-            <i class="fas fa-home"></i>
-            <span>Home</span>
-        </a>
-    </nav>
+<div class="background"></div>
 
-    <!-- Projects Section -->
-    <section class="projects-page">
-        <div class="projects-container">
-            <h1 class="section-title">My Projects</h1>
-            <p class="projects-subtitle">A collection of my work in Electrical Engineering, Automation, and Machine Learning</p>
-            
-            <!-- Project Card 1 -->
-            <div class="project-card">
-                <div class="project-icon">
-                    <i class="fas fa-bolt"></i>
-                </div>
-                <div class="project-content">
-                    <h3>Elec Test</h3>
-                    <p>Implementing various circuits with simulation softwares (LTspice, Proteus, MATLAB Simulink).</p>
-                    <a href="https://github.com/Bwar3am/electest" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-github"></i> View on GitHub
-                    </a>
-                </div>
-            </div>
+<nav class="navbar">
+  <a href="index.html" class="home-button">
+    <i class="fas fa-home"></i>
+    <span>Home</span>
+  </a>
+</nav>
 
-            <!-- Project Card 2 -->
-            <div class="project-card">
-                <div class="project-icon">
-                    <i class="fas fa-robot"></i>
-                </div>
-                <div class="project-content">
-                    <h3>Arduino Automation</h3>
-                    <p>Industrial automation mini-projects using Arduino Uno, sensors, actuators, and embedded C programming.</p>
-                    <a href="https://github.com/Bwar3am/circuits-with-arduino" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-github"></i> View on GitHub
-                    </a>
-                </div>
-            </div>
+<section class="projects-page">
+  <div class="projects-container">
+    <h1 class="section-title">My Projects</h1>
+    <p class="projects-subtitle">Electrical Engineering, Embedded Systems, Edge AI and Machine Learning</p>
 
-            <!-- Project Card 3 -->
-            <div class="project-card">
-                <div class="project-icon">
-                    <i class="fas fa-brain"></i>
-                </div>
-                <div class="project-content">
-                    <h3>Machine Learning In Use</h3>
-                    <p>Implementing and training important ML algorithms including regression, classification, and clustering using Python.</p>
-                    <a href="https://github.com/Bwar3am/machine-learning-in-use" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-github"></i> View on GitHub
-                    </a>
-                </div>
-            </div>
+    <div class="projects-grid">
 
-            <!-- Project Card 4 -->
-            <div class="project-card">
-                <div class="project-icon">
-                    <i class="fas fa-laptop-code"></i>
-                </div>
-                <div class="project-content">
-                    <h3>Bwar3amino</h3>
-                    <p>Building a full-stack web application with Django framework and Python (backend + frontend integration).</p>
-                    <a href="https://github.com/Bwar3am/Bwar3amino" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-github"></i> View on GitHub
-                    </a>
-                </div>
-            </div>
+      <div class="project-card featured">
+        <div class="project-icon"><i class="fas fa-microchip"></i></div>
+        <div class="project-content">
+          <span class="project-badge">Bachelor Thesis</span>
+          <h3>ANN Fault Detection on Arduino</h3>
+          <p>Training an Artificial Neural Network on an electrical fault dataset, analyzing the results, then deploying it on a simulated Arduino (Wokwi) and comparing it with a Decision Tree model.</p>
+          <div class="project-tags">
+            <span>Python</span><span>TensorFlow</span><span>Edge AI</span><span>Arduino</span><span>Wokwi</span>
+          </div>
+          <a href="https://github.com/Bwar3am/ann-fault-detection" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i> View on GitHub
+          </a>
         </div>
-    </section>
+      </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Barsam Hassanzadeh-Aski</p>
-        <p>Always learning • Always building</p>
-    </footer>
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-robot"></i></div>
+        <div class="project-content">
+          <h3>Arduino Automation</h3>
+          <p>Industrial automation mini-projects with Arduino Uno, sensors, actuators and embedded C, including multiplexed 7-segment display logic simulated in Proteus.</p>
+          <div class="project-tags">
+            <span>Arduino</span><span>Embedded C</span><span>Proteus</span>
+          </div>
+          <a href="https://github.com/Bwar3am/circuits-with-arduino" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i> View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-wave-square"></i></div>
+        <div class="project-content">
+          <h3>Cascode Amplifier Lab</h3>
+          <p>Design, simulation and measurement of cascode amplifier circuits for Electronics Lab 3, with full written reports and analysis of the results.</p>
+          <div class="project-tags">
+            <span>Analog Circuits</span><span>BJT / FET</span><span>Simulation</span>
+          </div>
+          <a href="https://github.com/Bwar3am/electest" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i> View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-bolt"></i></div>
+        <div class="project-content">
+          <h3>Elec Test</h3>
+          <p>A collection of circuits built and verified with simulation tools such as LTspice, Proteus and MATLAB Simulink.</p>
+          <div class="project-tags">
+            <span>LTspice</span><span>Proteus</span><span>Simulink</span>
+          </div>
+          <a href="https://github.com/Bwar3am/electest" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i> View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-brain"></i></div>
+        <div class="project-content">
+          <h3>Machine Learning In Use</h3>
+          <p>Hands-on implementations of core ML algorithms (regression, classification, clustering, feature selection) with Python and scikit-learn on real datasets.</p>
+          <div class="project-tags">
+            <span>Python</span><span>scikit-learn</span><span>Pandas</span>
+          </div>
+          <a href="https://github.com/Bwar3am/machine-learning-in-use" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i> View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-laptop-code"></i></div>
+        <div class="project-content">
+          <h3>Bwar3amino</h3>
+          <p>A full-stack blog built with Django, rebuilt with a cleaner and more secure backend, a responsive RGB frontend and new features.</p>
+          <div class="project-tags">
+            <span>Django</span><span>Python</span><span>HTML / CSS</span>
+          </div>
+          <a href="https://github.com/Bwar3am/Bwar3amino" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i> View on GitHub
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Barsam Hassanzadeh-Aski</p>
+  <p>Always learning • Always building</p>
+</footer>
+
 </body>
 </html>
