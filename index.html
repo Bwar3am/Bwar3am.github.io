@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Barsam Hassanzadeh-Aski | Electrical Engineer</title>
     <meta name="description" content="Electrical Engineering Student passionate about power electronics, industrial automation, and AI-powered systems.">
-    
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,7 +18,7 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-logo">BARSAM</div>
-        
+
         <ul class="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#projects">Projects</a></li>
@@ -26,10 +26,10 @@
         </ul>
 
         <div class="nav-social desktop-social">
-            <a href="https://github.com/Bwar3am" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/barsam-hassanzadeh-askii" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://www.instagram.com/barsam.h.aski" target="_blank"><i class="fab fa-instagram"></i></a>
-            <a href="https://t.me/Bwar3am" target="_blank"><i class="fab fa-telegram"></i></a>
+            <a href="https://github.com/Bwar3am" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/barsam-hassanzadeh-askii" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/barsam.h.aski" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+            <a href="https://t.me/Bwar3am" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i></a>
         </div>
 
         <!-- Hamburger -->
@@ -43,12 +43,12 @@
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="projects.html">All Projects</a>
-        
+
         <div class="mobile-social">
-            <a href="https://github.com/Bwar3am" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/barsam-hassanzadeh-askii" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://www.instagram.com/barsam.h.aski" target="_blank"><i class="fab fa-instagram"></i></a>
-            <a href="https://t.me/Bwar3am" target="_blank"><i class="fab fa-telegram"></i></a>
+            <a href="https://github.com/Bwar3am" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/barsam-hassanzadeh-askii" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/barsam.h.aski" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+            <a href="https://t.me/Bwar3am" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i></a>
         </div>
     </div>
 
@@ -59,7 +59,7 @@
             <h1>Barsam Hassanzadeh-Aski</h1>
             <p class="subtitle">Electrical Engineering Student</p>
             <p>Building the future through power electronics, automation, and intelligent systems.</p>
-            
+
             <div class="cta-buttons">
                 <a href="#about" class="btn btn-primary"><i class="fas fa-user"></i> Learn More</a>
                 <a href="projects.html" class="btn btn-outline"><i class="fas fa-folder-open"></i> View Projects</a>
@@ -70,11 +70,13 @@
     <!-- About -->
     <section id="about">
         <h2 class="section-title">About Me</h2>
-        <div class="about-section">
+        <div class="about-section fade-in">
             <p class="about-text">
                 I am Mohammad Hassanzadeh-Aski, known as Barsam. Currently pursuing a Bachelor's degree in Electrical Engineering at Mazandaran University.
                 <br><br>
-                My passion lies at the intersection of power electronics, industrial automation, and machine learning...
+                My passion lies at the intersection of power electronics, power systems, embedded systems, and machine learning. I train ML models and deploy them on microcontrollers (Edge AI), and my bachelor thesis is about ANN-based fault detection on a simulated Arduino.
+                <br><br>
+                Alongside my studies, I build Arduino and embedded C projects, simulate circuits in LTspice, Proteus and MATLAB Simulink, and develop web applications with Django. I am aiming to continue toward a master's degree focused on smart grids and intelligent power systems.
             </p>
         </div>
     </section>
@@ -82,41 +84,50 @@
     <!-- Projects Teaser -->
     <section id="projects" class="projects-section">
         <h2 class="section-title">Featured Projects</h2>
-        <div class="projects-grid">
+        <div class="projects-grid fade-in">
             <div class="project-card">
-                <div class="project-image" style="background: linear-gradient(135deg, #00cc66, #008844);">
-                    <i class="fas fa-bolt"></i>
+                <div class="project-image grad-1">
+                    <i class="fas fa-microchip"></i>
                 </div>
                 <div class="project-info">
-                    <h3>Smart Power Management System</h3>
-                    <p>IoT-based energy monitoring and optimization platform using machine learning.</p>
+                    <h3>ANN Fault Detection on Arduino</h3>
+                    <p>A neural network trained on an electrical fault dataset and deployed on a simulated Arduino, compared with a Decision Tree model.</p>
+                    <div class="project-tags">
+                        <span>Python</span><span>Edge AI</span><span>Arduino</span>
+                    </div>
                     <a href="projects.html">Learn more →</a>
                 </div>
             </div>
-            
+
             <div class="project-card">
-                <div class="project-image" style="background: linear-gradient(135deg, #444, #222);">
+                <div class="project-image grad-2">
                     <i class="fas fa-robot"></i>
                 </div>
                 <div class="project-info">
-                    <h3>Industrial Automation Controller</h3>
-                    <p>PLC-based control system with real-time monitoring dashboard.</p>
+                    <h3>Arduino Automation</h3>
+                    <p>Industrial automation mini-projects with Arduino Uno, sensors, actuators and embedded C.</p>
+                    <div class="project-tags">
+                        <span>Arduino</span><span>Embedded C</span><span>Proteus</span>
+                    </div>
                     <a href="projects.html">Learn more →</a>
                 </div>
             </div>
-            
+
             <div class="project-card">
-                <div class="project-image" style="background: linear-gradient(135deg, #00aaff, #0066cc);">
-                    <i class="fas fa-brain"></i>
+                <div class="project-image grad-3">
+                    <i class="fas fa-laptop-code"></i>
                 </div>
                 <div class="project-info">
-                    <h3>ML-Powered Predictive Maintenance</h3>
-                    <p>Machine learning model for early fault detection in electrical systems.</p>
+                    <h3>Bwar3amino</h3>
+                    <p>A full-stack Django blog with a secured backend, a responsive RGB frontend and new features.</p>
+                    <div class="project-tags">
+                        <span>Django</span><span>Python</span><span>HTML / CSS</span>
+                    </div>
                     <a href="projects.html">Learn more →</a>
                 </div>
             </div>
         </div>
-        
+
         <div class="projects-btn-container">
             <a href="projects.html" class="btn btn-primary">Explore All Projects <i class="fas fa-arrow-right"></i></a>
         </div>
@@ -129,7 +140,7 @@
     </footer>
 
     <script>
-        // Mobile Menu Toggle
+        // Mobile menu toggle
         const hamburger = document.querySelector('.hamburger');
         const mobileMenu = document.getElementById('mobileMenu');
 
@@ -138,7 +149,7 @@
             hamburger.classList.toggle('active');
         });
 
-        // Close menu when clicking a link
+        // Close the menu when a link is clicked
         document.querySelectorAll('.mobile-menu a').forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.remove('active');
@@ -146,7 +157,7 @@
             });
         });
 
-        // Scroll animation
+        // Reveal elements when they scroll into view
         function handleScroll() {
             document.querySelectorAll('.fade-in').forEach(el => {
                 if (el.getBoundingClientRect().top <= window.innerHeight * 0.85) {
