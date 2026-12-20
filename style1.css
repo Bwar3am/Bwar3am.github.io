@@ -1,18 +1,12 @@
-/* Animated angle for the rainbow borders */
-@property --angle {
-    syntax: '<angle>';
-    initial-value: 0deg;
-    inherits: false;
-}
-
+/* ================== VARIABLES ================== */
 :root {
-    --primary: #00ff88;
-    --primary-dark: #00cc66;
-    --bg: #07070d;
-    --card: #0e0e1a;
-    --text: #ecebf5;
-    --muted: #9b9bb3;
-    --rgb-colors: #ff0055, #ffb800, #00ff88, #00c8ff, #8a2be2, #ff0055;
+    --bg: #05080a;
+    --card: rgba(10, 16, 18, 0.86);
+    --line: rgba(255, 255, 255, 0.10);
+    --accent: #00e5a0;
+    --text: #e8f1ef;
+    --muted: #8fa3a0;
+    --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -21,81 +15,99 @@ body {
     font-family: 'Inter', sans-serif;
     background: var(--bg);
     color: var(--text);
-    min-height: 100vh;
-    line-height: 1.6;
+    line-height: 1.7;
     overflow-x: hidden;
 }
 
+/* ================== PCB BACKGROUND (the only RGB element) ================== */
 @keyframes hue { to { filter: hue-rotate(360deg); } }
-@keyframes spin { to { --angle: 360deg; } }
-@keyframes flow { to { background-position: 300% center; } }
 
-/* Background with colored glows that slowly cycle through hues */
 .background {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background:
-        radial-gradient(600px circle at 12% 18%, rgba(255, 0, 110, .22), transparent 60%),
-        radial-gradient(700px circle at 88% 28%, rgba(0, 200, 255, .20), transparent 60%),
-        radial-gradient(700px circle at 50% 100%, rgba(0, 255, 120, .18), transparent 60%),
-        var(--bg);
-    animation: hue 16s linear infinite;
+    background: var(--bg);
+    overflow: hidden;
 }
 
-/* Top navigation bar */
+/* RGB gradient shown only through the PCB trace pattern */
+.background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, #ff0055 0%, #ffb800 25%, #00ff88 50%, #00c8ff 75%, #8a2be2 100%);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%0A%3Cg fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%0A%3Cpath d='M0 60 H70 L100 90 H180 L210 60 H280'/%3E%0A%3Cpath d='M40 280 V200 L70 170 H150 L180 140 V0'/%3E%0A%3Cpath d='M40 0 V30'/%3E%0A%3Cpath d='M180 280 V250'/%3E%0A%3Cpath d='M0 200 H30 L60 230 H120 L150 260 V280'/%3E%0A%3Cpath d='M150 0 V20'/%3E%0A%3Cpath d='M280 200 H250'/%3E%0A%3Cpath d='M0 120 H30'/%3E%0A%3Cpath d='M210 120 H280'/%3E%0A%3Cpath d='M100 90 V130 L120 150'/%3E%0A%3Crect x='200' y='170' width='50' height='40' rx='3'/%3E%0A%3Cpath d='M192 180 H200 M192 190 H200 M192 200 H200 M250 180 H258 M250 190 H258'/%3E%0A%3Ccircle cx='120' cy='150' r='8'/%3E%0A%3Ccircle cx='140' cy='90' r='6'/%3E%0A%3C/g%3E%0A%3Cg fill='white'%3E%0A%3Ccircle cx='120' cy='150' r='4'/%3E%0A%3Ccircle cx='140' cy='90' r='2'/%3E%0A%3Ccircle cx='40' cy='30' r='3.5'/%3E%0A%3Ccircle cx='180' cy='250' r='3.5'/%3E%0A%3Ccircle cx='150' cy='20' r='3.5'/%3E%0A%3Ccircle cx='30' cy='120' r='3.5'/%3E%0A%3Ccircle cx='210' cy='120' r='3.5'/%3E%0A%3C/g%3E%0A%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%0A%3Cg fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%0A%3Cpath d='M0 60 H70 L100 90 H180 L210 60 H280'/%3E%0A%3Cpath d='M40 280 V200 L70 170 H150 L180 140 V0'/%3E%0A%3Cpath d='M40 0 V30'/%3E%0A%3Cpath d='M180 280 V250'/%3E%0A%3Cpath d='M0 200 H30 L60 230 H120 L150 260 V280'/%3E%0A%3Cpath d='M150 0 V20'/%3E%0A%3Cpath d='M280 200 H250'/%3E%0A%3Cpath d='M0 120 H30'/%3E%0A%3Cpath d='M210 120 H280'/%3E%0A%3Cpath d='M100 90 V130 L120 150'/%3E%0A%3Crect x='200' y='170' width='50' height='40' rx='3'/%3E%0A%3Cpath d='M192 180 H200 M192 190 H200 M192 200 H200 M250 180 H258 M250 190 H258'/%3E%0A%3Ccircle cx='120' cy='150' r='8'/%3E%0A%3Ccircle cx='140' cy='90' r='6'/%3E%0A%3C/g%3E%0A%3Cg fill='white'%3E%0A%3Ccircle cx='120' cy='150' r='4'/%3E%0A%3Ccircle cx='140' cy='90' r='2'/%3E%0A%3Ccircle cx='40' cy='30' r='3.5'/%3E%0A%3Ccircle cx='180' cy='250' r='3.5'/%3E%0A%3Ccircle cx='150' cy='20' r='3.5'/%3E%0A%3Ccircle cx='30' cy='120' r='3.5'/%3E%0A%3Ccircle cx='210' cy='120' r='3.5'/%3E%0A%3C/g%3E%0A%3C/svg%3E");
+    -webkit-mask-size: 280px 280px;
+    mask-size: 280px 280px;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+    opacity: 0.30;
+    animation: hue 24s linear infinite;
+}
+
+/* Soft vignette so the pattern fades toward the edges */
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(5, 8, 10, 0) 0%, rgba(5, 8, 10, 0.55) 60%, rgba(5, 8, 10, 0.92) 100%);
+}
+
+/* ================== NAVBAR ================== */
 .navbar {
     display: flex;
     justify-content: flex-start;
     padding: 1.1rem 5%;
-    background: rgba(7, 7, 13, 0.92);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid transparent;
-    border-image: linear-gradient(90deg, var(--rgb-colors)) 1;
+    background: rgba(5, 8, 10, 0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
 }
 
 .home-button {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 22px;
-    border-radius: 999px;
+    padding: 9px 20px;
+    border-radius: 10px;
     color: var(--text);
     text-decoration: none;
     font-weight: 600;
-    border: 2px solid transparent;
-    background:
-        linear-gradient(var(--card), var(--card)) padding-box,
-        conic-gradient(from var(--angle), var(--rgb-colors)) border-box;
-    animation: spin 5s linear infinite;
-    transition: transform .25s, box-shadow .25s;
+    border: 1px solid var(--line);
+    transition: color 0.25s, border-color 0.25s, transform 0.25s;
 }
 
 .home-button:hover {
+    color: var(--accent);
+    border-color: rgba(0, 229, 160, 0.55);
     transform: translateY(-2px);
-    box-shadow: 0 0 22px rgba(0, 200, 255, .45);
 }
 
-/* Main section */
+/* ================== PAGE ================== */
 .projects-page { padding: 60px 20px 70px; }
 .projects-container { max-width: 1150px; margin: 0 auto; }
 
 .section-title {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
     text-align: center;
-    background: linear-gradient(90deg, var(--rgb-colors));
-    background-size: 300% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: flow 8s linear infinite;
+    color: #fff;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin: 14px auto 0;
+    background: var(--accent);
+    border-radius: 2px;
 }
 
 .projects-subtitle {
     text-align: center;
     color: var(--muted);
-    margin: 12px 0 48px;
+    margin: 18px 0 48px;
     font-size: 1.05rem;
 }
 
@@ -105,73 +117,63 @@ body {
     gap: 26px;
 }
 
-/* Project cards with a rotating rainbow border */
+/* ================== CARDS ================== */
 .project-card {
     display: flex;
     flex-direction: column;
     gap: 18px;
     padding: 26px;
-    border-radius: 20px;
-    border: 2px solid transparent;
-    background:
-        linear-gradient(var(--card), var(--card)) padding-box,
-        conic-gradient(from var(--angle), var(--rgb-colors)) border-box;
-    box-shadow: 0 0 26px rgba(138, 43, 226, .14);
-    animation: spin 7s linear infinite;
-    transition: transform .3s, box-shadow .3s;
+    border-radius: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 
 .project-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 0 40px rgba(0, 200, 255, .32), 0 0 70px rgba(255, 0, 110, .18);
+    transform: translateY(-6px);
+    border-color: rgba(0, 229, 160, 0.55);
+    box-shadow: 0 10px 40px rgba(0, 229, 160, 0.12);
 }
 
-/* Featured card spans the full row */
 .project-card.featured { grid-column: 1 / -1; }
 
 .project-icon {
-    width: 56px;
-    height: 56px;
+    width: 54px;
+    height: 54px;
     display: grid;
     place-items: center;
-    font-size: 1.6rem;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(255, 255, 255, .08);
-}
-
-.project-icon i {
-    background: linear-gradient(90deg, var(--rgb-colors));
-    background-size: 300% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: flow 5s linear infinite;
+    font-size: 1.5rem;
+    color: var(--accent);
+    border-radius: 12px;
+    background: rgba(0, 229, 160, 0.07);
+    border: 1px solid rgba(0, 229, 160, 0.22);
 }
 
 .project-content h3 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     margin-bottom: 8px;
 }
 
 .project-content p {
     color: var(--muted);
-    font-size: .97rem;
+    font-size: 0.97rem;
     margin-bottom: 16px;
 }
 
 .project-badge {
     display: inline-block;
     margin-bottom: 10px;
-    padding: 4px 12px;
-    font-size: .75rem;
+    padding: 3px 12px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: .5px;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
-    border-radius: 999px;
-    color: #07070d;
-    background: linear-gradient(90deg, #00ff88, #00c8ff);
+    border-radius: 6px;
+    color: #04110c;
+    background: var(--accent);
 }
 
 .project-tags {
@@ -182,15 +184,15 @@ body {
 }
 
 .project-tags span {
-    padding: 4px 12px;
-    font-size: .78rem;
-    border-radius: 999px;
-    color: #cfcfe6;
-    background: rgba(255, 255, 255, .05);
-    border: 1px solid rgba(255, 255, 255, .1);
+    padding: 3px 11px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    border-radius: 6px;
+    color: var(--accent);
+    background: rgba(0, 229, 160, 0.07);
+    border: 1px solid rgba(0, 229, 160, 0.22);
 }
 
-/* Row of links under a card */
 .project-links {
     display: flex;
     flex-wrap: wrap;
@@ -201,27 +203,25 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #00ff9d;
+    color: var(--accent);
     font-weight: 600;
     text-decoration: none;
-    transition: color .25s, text-shadow .25s;
+    transition: opacity 0.25s;
 }
 
-.project-content a:hover {
-    color: #00c8ff;
-    text-shadow: 0 0 12px rgba(0, 200, 255, .7);
-}
+.project-content a:hover { opacity: 0.75; }
 
-/* Footer */
+/* ================== FOOTER ================== */
 footer {
     text-align: center;
     padding: 30px 20px 40px;
     color: var(--muted);
-    font-size: .9rem;
-    border-top: 1px solid rgba(255, 255, 255, .06);
+    font-size: 0.9rem;
+    background: rgba(5, 8, 10, 0.88);
+    border-top: 1px solid var(--line);
 }
 
-/* Mobile and tablet */
+/* ================== RESPONSIVE ================== */
 @media (max-width: 768px) {
     .navbar { padding: 1rem 5%; }
     .projects-grid { grid-template-columns: 1fr; gap: 20px; }
@@ -230,7 +230,5 @@ footer {
 
 /* Turn off animations for users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
-    .background, .section-title, .project-card, .home-button, .project-icon i {
-        animation: none;
-    }
+    .background::before { animation: none; }
 }
