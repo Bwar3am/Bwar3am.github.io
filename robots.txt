@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bwar3am.github.io/sitemap.xml

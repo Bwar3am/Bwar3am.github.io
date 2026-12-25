@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANN-Based Electrical Fault Detection | Barsam Hassanzadeh-Aski</title>
+<meta name="description" content="Neural network for detecting and classifying six electrical fault classes, evaluated in Python and in Wokwi microcontroller simulation.">
+<link rel="canonical" href="https://bwar3am.github.io/projects/ann-fault-detection.html">
+<meta property="og:type" content="website"><meta property="og:title" content="ANN-Based Electrical Fault Detection | Barsam Hassanzadeh-Aski"><meta property="og:description" content="Neural network for detecting and classifying six electrical fault classes, evaluated in Python and in Wokwi microcontroller simulation."><meta property="og:url" content="https://bwar3am.github.io/projects/ann-fault-detection.html"><meta property="og:image" content="https://bwar3am.github.io/assets/img/profile.jpg">
+<meta name="theme-color" content="#0a7a5a">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="container bar">
+<a class="brand" href="../index.html">BARSAM<span>.</span></a>
+<nav id="nav" aria-label="Primary"><ul><li><a href="../index.html#home">Home</a></li><li><a href="../index.html#about">About</a></li><li><a href="../index.html#expertise">Expertise</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#education">Education</a></li><li><a href="../index.html#resume">Resume</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+<div class="tools"><button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode" aria-pressed="false">◐ Theme</button><button class="icon-btn" id="navtoggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+</div></header>
+<main id="main">
+<div class="container page"><p class="crumb"><a href="../index.html#projects">Projects</a> / ANN fault detection</p>
+<h1>ANN-Based Electrical Fault Detection and Classification with Microcontroller Implementation</h1>
+<p>Bachelor's thesis project. A neural network detects and classifies faults in a three-phase power system and is implemented for an Arduino-compatible target.</p>
+<ul class="chips"><li class="chip ">Python</li><li class="chip ">TensorFlow / Keras</li><li class="chip ">scikit-learn</li><li class="chip ">Arduino-compatible</li><li class="chip ">Wokwi</li></ul>
+<div class="note"><strong>Scope.</strong> The dataset is simulated, not field data. The embedded implementation was evaluated in Wokwi simulation only; no physical Arduino testing is claimed.</div>
+<h2>Problem and objectives</h2>
+<p>Power-system faults must be detected and identified quickly. The task here is to separate six classes: No Fault, LG (line-to-ground), LL (line-to-line), LLG (double line-to-ground), LLL (three-phase) and LLLG (three-phase-to-ground). The objectives are to train an accurate classifier, keep it small enough for a microcontroller, compare it with a Decision Tree, and measure memory use and timing in simulation.</p>
+<h2>Approach</h2>
+<div class="flow"><span>Simulated fault dataset</span><i>→</i><span>Feature engineering</span><i>→</i><span>ANN training (Keras)</span><i>→</i><span>Evaluation vs Decision Tree</span><i>→</i><span>Arduino-compatible implementation</span><i>→</i><span>Wokwi simulation</span></div>
+<h2>Network architecture</h2>
+<div class="flow"><span>Input: 7 features</span><i>→</i><span>Hidden: 16</span><i>→</i><span>Hidden: 8</span><i>→</i><span>Output: 6 classes</span></div>
+<h2>Results</h2>
+<table><tr><th>Item</th><th>Value</th></tr><tr><td>ANN test accuracy (Python, simulated dataset)</td><td>about 99.75%</td></tr><tr><td>Baseline</td><td>Decision Tree comparison</td></tr><tr><td>Embedded memory use and classification time</td><td>measured in Wokwi simulation</td></tr></table>
+<p>The accuracy is a dataset result from Python, not real-world grid performance. The detailed memory and timing numbers, confusion matrices and training curves are in the repository.</p>
+<h2>Limitations and possible next steps</h2>
+<ul class="plain"><li>Simulated data only: validation on independent data or other simulation models would test generalization.</li><li>Simulation only: running on a physical Arduino would confirm memory and timing.</li><li>Robustness to noise and different network configurations has yet to be studied.</li></ul>
+<h2>Repository</h2>
+<p><a class="btn primary" href="https://github.com/Bwar3am/ANN-Based-Electrical-Fault-Detection-and-Classification-with-Microcontroller-Implementation" rel="noopener">View on GitHub ↗</a></p></div>
+</main>
+<footer class="site"><div class="container"><span>© <span id="year">2026</span> Mohammad Hassanzadeh-Aski · Babolsar, Iran</span><span><a href="https://github.com/Bwar3am" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/barsam-hassanzadeh-askii" rel="noopener">LinkedIn</a> · <a href="https://t.me/Bwar3am" rel="noopener">Telegram</a></span></div></footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
